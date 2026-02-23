@@ -1,59 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📚 Quiz Evaluasi: Controller & Routing (Modul 5) 
+**Mata Kuliah:** Pemrograman Web Lanjut (Laravel 12)   
+**Nama:** Aimar Trophy Sudrajat   
+**NIM:** 43240335
+**Kampus:** STMIK IKMI Cirebon 
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+ ## 🎯 Konsep yang Dipahami
+- Pemisahan logika dari file route (Clean Architecture)
+- Penggunaan Controller sebagai pengatur alur aplikasi
+- Data binding antara Controller dan Blade
+- URL parameter binding
+- Standarisasi CRUD menggunakan Resource Controller
 
-## About Laravel
+  ## 📂 Struktur Folder Penting
+app/Http/Controllers/
+├── InfoController.php
+├── ProdukController.php
+├── KategoriController.php
+└── BukuController.php
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+resources/views/
+├── info_dosen.blade.php
+├── detail_mahasiswa.blade.php
+└── perpus_index.blade.php
+ 
+## 🛠️ Tugas yang Dikerjakan 
+Penyelesaian seluruh rangkaian praktikum dan kuis evaluasi dengan rincian sebagai berikut:
+1. **Pembuatan Controller Dasar:** Membuat `InfoController` menggunakan Artisan dan menghubungkannya ke route.
+2. **Method & Routing:** Mengimplementasikan method `halo()` dan `kampus()` serta mendaftarkan rute `/halo` dan `/ikmi`.
+3. **Data Binding ke View:** Mengirim variabel dan array dari Controller ke file Blade menggunakan associative array.
+4. **Blade Rendering:** Menampilkan data menggunakan sintaks `{{ }}` dan perulangan `@foreach`.
+5. **Controller Parameter:** Menggunakan parameter URL seperti `/mahasiswa/{nama}` untuk menampilkan data dinamis.
+6. **Multiple Parameters:** Mengimplementasikan dua parameter sekaligus (`{nama}/{nim}`) dan menangani error jika parameter tidak lengkap.
+7. **Resource Controller:** Membuat `ProdukController` dengan flag `--resource` untuk menghasilkan 7 method CRUD standar.
+8. **Resource Routing:** Mendaftarkan `Route::resource()` untuk menghasilkan routing otomatis.
+9. **Route Inspection:** Menggunakan `php artisan route:list` untuk memverifikasi rute yang dihasilkan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+📚 Quiz Evaluasi – Sistem Informasi Perpustakaan
+Implementasi fitur katalog sederhana dengan detail berikut:
+1. **Resource Controller:** Membuat `BukuController` untuk manajemen koleksi perpustakaan.
+2. **Resource Routing:** Mendaftarkan rute tunggal `/koleksi` yang mencakup 7 method standar CRUD.
+3. **Data Binding:** Mengirim data array judul buku dari Controller ke View menggunakan Laravel Blade.
+4. **Dynamic URL:** Mengimplementasikan parameter ID pada method `show` untuk menampilkan detail buku secara dinamis.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Cara Menjalankan Proyek 
+Untuk memeriksa hasil pekerjaan, silakan ikuti langkah berikut: 
+ 
+### 1️⃣ Menjalankan Server Laravel
 
-## Learning Laravel
+Pastikan berada di folder project, lalu jalankan:
+```bash
+php artisan serve
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Secara default, aplikasi akan berjalan di:
+```
+http://127.0.0.1:8000
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2️⃣ Halaman Daftar Buku
 
-## Laravel Sponsors
+Akses URL berikut di browser:
+```
+http://localhost:8000/koleksi
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Output:**
+<img width="1919" height="948" alt="image" src="https://github.com/user-attachments/assets/8e5eca46-358d-488d-a6b6-e6821c052abd" />
 
-### Premium Partners
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 3️⃣ Halaman Detail Buku
 
-## Contributing
+Akses URL dengan parameter ID:
+```
+http://localhost:8000/koleksi/{id}
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Contoh:
+```
+http://localhost:8000/koleksi/101
+```
 
-## Code of Conduct
+**Output:**
+Menampilkan teks:
+```
+Anda sedang melihat detail buku dengan Kode: 101
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+ID dapat diganti dengan nilai lain untuk menghasilkan tampilan dinamis.
 
-## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 4️⃣ Cek Daftar Rute
 
-## License
+Untuk memastikan Resource Route telah terdaftar dengan benar, jalankan:
+```bash
+php artisan route:list --path=koleksi
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Perintah ini akan menampilkan seluruh rute CRUD yang otomatis dibuat oleh `Route::resource()`.
+
+
+
